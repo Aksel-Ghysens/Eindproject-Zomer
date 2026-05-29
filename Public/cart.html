@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="CSS/stylesheet.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html"><h1>POWER HOUSE</h1></a>
+
+        <nav class="links">
+            <a href="index.html">HOME</a>
+            <a href="assortiment.html">PRODUCTS</a>
+            <a href="contact.html">CONTACT</a>
+        </nav>
+
+        <button class="cart">
+            <a href="cart.html">
+                <img src="Embed/Cart.png" alt="Cart">
+            </a>
+        </button>
+    </header>
+
+    <main class="main">
+        <h2 class="title">SHOPPING CART
+        <br>
+        <span class="subtitle">BUILT FOR SPEED.</span></h2>
+
+        <section class="cart-section">
+            <div class="styled-text">
+                <p>Here's where you'll find everything you've added to your <span>cart</span>. Take a moment to <span>double-check your items</span>, <span>update what you need</span> and when you're ready, proceed to <span>checkout</span> to complete your order.</p>
+            </div>
+
+            <div class="cart-container">
+                <div id="cartItemsContainer"></div>
+
+                <div class="button-no-border" id="cartBuy">
+                    <button>
+                        <a href="#">BUY NOW</a>
+                    </button>
+                </div>
+
+                <!-- premade card <div class="cart-card" id="cartCard">
+                    <div class="cart-left">
+                        <div class="cart-tag">
+                            <p>WORKSTATION</p>
+                        </div>
+
+                        <div class="cart-photo">
+                            <img src="Embed/PlaceholderPC.jpg" alt="Placeholder">
+                        </div>
+                    </div>
+
+                    <div class="cart-add-product">
+                        <button id="decrease">-</button>
+                        <span id="quantity">1</span>
+                        <button id="increase">+</button>
+                    </div>
+
+                    <div class="price-smaller">
+                        <p id="price">€ 4465,76</p>
+                    </div>
+                </div>
+
+                <div class="button-no-border" id="cartBuy">
+                    <button>
+                        <a href="#">BUY NOW</a>
+                    </button>
+                </div> -->
+            </div>
+        </section>
+
+        <section class="prod-section">
+            <h2>RECOMMENDED PRODUCTS</h2>
+            <div class="prod-container">
+                <div class="prod-card">
+                    <div class="prod-card-top">
+                        <div class="product-name">
+                            <a href="productpage.html">WORKSTATION</a>
+                        </div>
+                    </div>
+
+                    <div class="prod-card-middle">
+                        <div class="prod-image">
+                            <a href="productpage.html">
+                                <img src="Embed/PlaceholderPC.jpg" alt="Placeholder">
+                            </a>
+                        </div>
+                        <div class="price"><p>€ 4465,76</p></div>
+                    </div>
+
+                    <div class="prod-card-bottom">
+                        <div class="prod-footer-info">
+                            <button class="button-border">
+                                <a href="productpage.html">MORE INFO</a>
+                            </button>
+
+                            <button class="add-to-cart" data-id="1" data-name="WORKSTATION" data-price="4465.76" data-image="Embed/PlaceholderPC.jpg">
+                                ADD TO CART
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <h3>Customer Service</h3>
+            <ul>
+                <li>Shipping Information</li>
+                <li>Returns & Refunds</li>
+                <li>Warranty Policy</li>
+                <li>Track Your Order</li>
+                <li>Contact Support</li>
+            </ul>
+        </div>
+
+        <div class="footer-links">
+            <h3>Products</h3>
+            <ul>
+                <li>Laptops & Notebooks</li>
+                <li>Desktops & Mini-PCs</li>
+                <li>Monitors</li>
+                <li>Networking</li>
+                <li>Accessories</li>
+            </ul>
+        </div>
+
+        <div class="footer-links">
+            <h3>Company</h3>
+            <ul>
+                <li>About Us</li>
+                <li>Careers</li>
+                <li>Privacy Policy</li>
+                <li>Terms & Conditions</li>
+                <li>Business Solutions</li>
+            </ul>
+        </div>
+
+        <div class="footer-socials">
+            <h3>Socials</h3>
+            <ul>
+                <li><img src="Embed/instagram.png" alt="Instagram Icon"></li>
+                <li><img src="Embed/tiktok.png" alt="Tiktok Icon"></li>
+                <li><img src="Embed/facebook.png" alt="Facebook Icon"></li>
+                <li><img src="Embed/twitter.png" alt="Twitter Icon"></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

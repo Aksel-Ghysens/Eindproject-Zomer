@@ -1,0 +1,636 @@
+/* Universal code */
+
+@import url('https://fonts.googleapis.com/css2?family=Audiowide&display=swap&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+
+* {
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+button {
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+h2 {
+    font-family:"Audiowide", sans-serif;
+    font-weight: 600;
+    font-style: normal;
+    color: rgb(0, 0, 0);
+    font-size: x-large;
+}
+
+ul {
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    color: rgb(109, 109, 109);
+    font-size: small;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+li {
+    padding: 5px 0;
+    list-style-type: none;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+li img {
+    width: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: rgb(255, 255, 255);
+}
+
+button a {
+    text-decoration: none;
+
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    font-size: small;
+    color: rgb(59, 130, 246);
+    padding: 10px;
+}
+
+.cart {
+    width: 35px;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 15px 30px;
+    box-sizing: border-box;
+
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5.2px);
+    -webkit-backdrop-filter: blur(5.2px);
+    border: 1px solid rgba(255, 255, 255, 0.29);
+
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+}
+
+.main {
+    padding-top: 40px;
+    margin: 30px 60px;
+}
+
+.title {
+    font-family: "Audiowide", sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    color: rgb(59, 130, 246);
+    letter-spacing: 5px;
+    font-size: xx-large;
+
+    padding-top: 30px;
+}
+
+.subtitle {
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    color: rgb(109, 109, 109);
+    font-size: x-large;
+    letter-spacing: 0;
+}
+
+.header h1 {
+    font-family: "Roboto Mono", monospace;
+    font-weight: 500;
+    font-style: normal;
+    color: rgb(0, 0, 0);
+    font-size: larger;
+
+    text-shadow: 0.5px 0.5px 2px rgb(36, 36, 36);
+}
+
+.links a {
+    padding: 0 15px 15px 0;
+
+    font-family: "Roboto Mono", monospace;
+    font-weight: 500;
+    font-style: normal;
+    color: rgb(86, 86, 86);
+    font-size: small;
+}
+
+.top-header button {
+    width: 50px;
+}
+
+.top-header img {
+    width: 20px;
+}
+
+.links a:hover {
+    text-decoration: underline rgb(59, 130, 246) 2px;
+    text-underline-offset: 23px;
+
+    transition: all 0.5s ease;
+}
+
+.footer {
+    margin-top: 70px;
+    padding: 30px;
+    background-color: rgb(11, 27, 43);
+    border-top: 2px solid rgb(112, 112, 112);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.footer-links, .footer-socials {
+    max-width: 50%;
+    padding: 10px;
+}
+
+.footer-links ul, .footer-socials ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.footer-links h3, .footer-socials h3 {
+    font-family: "Audiowide", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: x-large;
+    color: rgb(255, 255, 255);
+    padding-bottom: 5px;
+}
+
+.footer-socials ul {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 50%;
+}
+
+.footer-socials img {
+    min-width: 25px;
+    padding: 6px 6px 0 0;
+}
+
+.add-to-cart {
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    font-size: small;
+    color: rgb(59, 130, 246);
+    padding: 10px;
+}
+
+/* Picks */
+
+.picks-section, .popu-section, .about-us-section, .prod-section, .contact-section, .cart-section, .cart-container, .prod-card-section {
+    padding-top: 30px;
+}
+
+.picks-section h2, .popu-section h2, .about-us-section h2, .contact-section h2, .cart-section, .prod-section h2, .prod-page-section h2 {
+    padding-bottom: 10px;
+}
+
+.picks-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.picks-card, .prod-card, .contact-container-left, .call-us, .opening-hours, .cart-card {
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+    border-radius: 5px;
+    flex-grow: 1;
+    width: 45%; /* kan geen 50% door de margin */
+}
+
+.picks-card-top {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.picks-card-split {
+    background-color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
+
+    font-family: "Audiowide", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 5px;
+    font-size: x-large;
+    padding: 10px;
+}
+
+.picks-card-bottom {
+    padding: 10px 0;
+}
+
+.prod-image {
+    max-width: 125px;
+    padding: 20px;
+}
+
+.picks-info {
+    display: flex;
+    text-align: right;
+    flex-direction: column;
+    margin-top: auto;
+}
+
+.price {
+    font-family: "Audiowide", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    color: rgb(0, 0, 0);
+    font-size: x-large;
+    padding: 6px 14px;
+}
+
+.tag {
+    width: 150px;
+    align-self: flex-end; /* override de normale flex/align-items positie */
+    color: rgb(255, 255, 255);
+    padding: 6px 14px;
+    
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 1px;
+    background: linear-gradient(315deg,rgb(59, 130, 246) 60%, rgba(255, 255, 255, 1) 60%);
+}
+
+.name {
+    background-color: rgb(74, 104, 87);
+    color: rgb(255, 255, 255);
+
+    font-family: "Audiowide", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    font-size: x-large;
+    padding: 10px;
+}
+
+.bottom-info {
+    padding: 0 0 10px;
+}
+
+.prod-footer-info {
+    border-top: solid 1px rgba(169, 169, 169, 0.674);
+    padding: 10px 0 0;
+}
+
+.button-border {
+    border-right: solid 1px rgba(169, 169, 169, 0.674);
+}
+
+/* Populair */
+
+.popu-container a {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.popu-card {
+    width: 250px;
+    height: 120px;
+    display: flex;
+    flex-direction: row;
+    flex-grow: 1;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+
+.popu-card-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60%;
+    padding: 20px;
+    background: linear-gradient(325deg,rgb(250, 250, 250) 61%, rgba(255, 255, 255, 1) 61%);
+
+    font-family: "Roboto Mono", monospace;
+    font-weight: 600;
+    font-style: normal;
+    color: rgb(0, 0, 0);
+    font-size: medium;
+}
+
+.popu-card-right {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40%;
+    background-color: rgb(255, 255, 255);
+}
+
+.popu-card-right img {
+    height: 50%;
+}
+
+.popu-card:hover {
+    transform: scale(1.01);
+    transition: all 0.2s ease;
+}
+
+/* About Us */
+
+.styled-text {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 560px; /* zodat het responsive blijft voor kleinere devices */
+}
+
+.styled-text p {
+    font-family: "Roboto Mono", monospace;
+    font-weight: 500;
+    font-style: normal;
+    color: rgb(86, 86, 86);
+    font-size: small;   
+
+    padding: 0 20px;
+    border-left: 4px solid rgb(59, 130, 246);
+}
+
+.styled-text span {
+    font-family: "Roboto Mono", monospace;
+    font-weight: 500;
+    font-style: normal;
+    color: rgb(59, 130, 246);
+    font-size: small;
+}
+
+/* Products 
+
+Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex in elke apart*/
+
+.prod-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.prod-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 280px;
+    max-width: 30%;
+    padding: 0 0 10px;
+    overflow: hidden; /* zodat de border van de prod-card-top niet over de border-radius gaat */
+}
+
+.prod-card-top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(0, 0, 0);
+    color: rgb(255, 255, 255);
+
+    font-family: "Audiowide", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    letter-spacing: 5px;
+    font-size: x-large;
+    padding: 10px;
+}
+
+.prod-card-middle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.prod-card-bottom {
+    display: flex;
+    justify-content: center;    
+}
+
+/* Contact Page */
+
+.contact-section {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
+    gap: 15px;
+}
+
+.contact-container-left {
+    display: flex;
+    flex-direction: column;
+    min-width: 60%;
+    max-width: 100%;
+    padding: 20px;
+}
+
+.contact-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.contact-send {
+    margin-left: auto;
+}
+
+.contact-send button {
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    font-size: medium;
+    color: rgb(59, 130, 246);
+    padding: 10px;
+}
+
+.contact-form input {
+    flex-grow: 1;
+    min-width: 48%;
+    border: none;
+    border-bottom: 2px solid rgba(169, 169, 169, 0.674);
+    padding-bottom: 7px;
+    margin-bottom: 8px;
+
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    color: rgb(0, 0, 0);
+}
+
+.contact-form textarea {
+    width: 100%;
+    resize: none; /* zodat je de textarea niet groter of kleiner kan maken */
+    border: solid 2px rgba(169, 169, 169, 0.674);
+    font-size: x-large;
+    padding: 10px;
+
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    color: rgb(0, 0, 0);
+}
+
+.contact-form textarea:focus, .contact-form input:focus {
+    outline: none;
+    border-bottom: solid 2px rgb(59, 130, 246);
+    transition: 0.2s ease;
+}
+
+.contact-container-right {
+    min-width: 30%;
+}
+
+.call-us, .opening-hours {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 90%;
+    padding: 20px;
+}
+
+.call-us {
+    max-height: 20%;
+    margin-bottom: 15px;
+}
+
+.opening-hours {
+    max-height: 70%;
+}
+
+.opening-hours p {
+    font-family: "Roboto Mono", monospace;
+    font-weight: 600;
+    font-style: normal;
+    color: rgb(59, 130, 246);
+    font-size: medium;
+    padding-bottom: 10px;
+}
+
+.hours-list {
+    padding-left: 20px;
+}
+
+.day {
+    min-width: 120px; /* zorgt dat ze mooi onder elkaar staan */
+}
+
+/* cart page */
+
+.cart-section {
+    min-height: 200px;
+    border-bottom: solid 2px rgba(169, 169, 169, 0.674);
+}
+
+.cart-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 25px 0;
+
+    border-top: solid 2px rgba(169, 169, 169, 0.674);
+}
+
+.cart-card {
+    display: flex;
+    justify-content: space-between;
+    width: 98%;
+    overflow: hidden;
+    padding-right: 20px;
+    flex-wrap: wrap;
+}
+
+.cart-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-photo {
+    min-width: 60px;
+    max-width: 60px;
+    padding: 20px;
+}
+
+.cart-tag {
+    width: 150px;
+    color: rgb(255, 255, 255);
+    padding: 6px 14px;
+    align-self: flex-start;
+    
+    font-family: "Roboto Mono", monospace;
+    font-weight: 700;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg,rgb(59, 130, 246) 70%, rgba(255, 255, 255, 1) 70%);
+}
+
+.cart-add-product {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: 5px;
+    padding: 5px 10px;
+}
+
+.price-smaller {
+    display: flex;
+    align-items: center;
+    font-family: "Audiowide", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    color: rgb(0, 0, 0);    
+    font-size: large;
+    padding: 10px;
+}
+
+.button-no-border {
+    margin-left: auto;
+}
+
+.button-no-border button {
+    padding: 0;
+}
+
+.cart-add-product button {
+    font-size: large;
+    font-weight: bold;
+    cursor: pointer;
+    color: rgb(59, 130, 246);
+    padding: 10px;
+}
+
+.cart-add-product span {
+    font-family: "Audiowide", sans-serif;
+    font-weight: 500;
+    font-style: normal;
+    color: rgb(0, 0, 0);    
+    font-size: large;
+    padding: 10px;
+
+    border: 1px solid rgba(169, 169, 169, 0.674);
+    border-radius: 5px;
+}
