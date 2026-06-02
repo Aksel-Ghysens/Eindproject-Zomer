@@ -12,7 +12,7 @@ header('Access-Control-Allow-Origin: *');
 $host = 'localhost';
 $gebruiker = 'root';
 $wachtwoord = '';      // Standaard leeg bij XAMPP
-$database = 'winkel';
+$database = 'webshop';
 
 $conn = new mysqli($host, $gebruiker, $wachtwoord, $database);
 

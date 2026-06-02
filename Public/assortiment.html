@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Assortment</title>
-    <link rel="stylesheet" href="CSS/stylesheet.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="css/stylesheet.css">
+    <script src="producten.js" defer></script>
+    <script src="app.js" defer></script>
 </head>
 <body>
     <header class="header">
@@ -30,35 +31,7 @@
         <span class="subtitle">BUILT FOR SPEED.</span></h2>
 
         <section class="prod-section">
-            <div class="prod-container">
-                <div class="prod-card">
-                    <div class="prod-card-top">
-                        <div class="product-name">
-                            <a href="productpage.html">WORKSTATION</a>
-                        </div>
-                    </div>
-
-                    <div class="prod-card-middle">
-                        <div class="prod-image">
-                            <a href="productpage.html">
-                                <img src="Embed/PlaceholderPC.jpg" alt="Placeholder">
-                            </a>
-                        </div>
-                        <div class="price"><p>€ 4465,76</p></div>
-                    </div>
-
-                    <div class="prod-card-bottom">
-                        <div class="prod-footer-info">
-                            <button class="button-border">
-                                <a href="productpage.html">MORE INFO</a>
-                            </button>
-
-                            <button class="add-to-cart" data-id="1" data-name="WORKSTATION" data-price="4465.76" data-image="Embed/PlaceholderPC.jpg">
-                                ADD TO CART
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            <div class="prod-container" id="productContainer">
             </div>
         </section>
     </main>

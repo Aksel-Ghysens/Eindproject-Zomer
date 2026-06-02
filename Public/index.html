@@ -4,8 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
-    <link rel="stylesheet" href="CSS/stylesheet.css">
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="css/stylesheet.css">
+    <script src="producten.js" defer></script>
+    <script src="app.js" defer></script>
 </head>
 <body>
     <header class="header">
@@ -32,49 +33,7 @@
         <section class="picks-section">
             <h2>BEST PICKS</h2>
 
-            <div class="picks-container">
-                <div class="picks-card">
-                    <div class="picks-card-top">
-                        <div class="prod-image">
-                            <a href="productpage.html">
-                                <img src="Embed/PlaceholderPC.jpg" alt="Placeholder">
-                            </a>
-                        </div>
-
-                        <div class="picks-info">
-                            <div class="price"><p>€ 4465,76</p></div>
-                            <div class="tag">BUSINESS</div>
-                        </div>
-                    </div>
-
-                    <div class="picks-card-split">
-                        <div class="product-name">
-                            <a href="productpage.html">WORKSTATION</a>
-                        </div>
-                    </div>
-
-                    <div class="picks-card-bottom">
-                        <div class="bottom-info">
-                            <ul>
-                                <li><img src="Embed/icon_cpu.png" alt="cpu"> Core Ultra 9 285K 3.70 GHz</li>
-                                <li><img src="Embed/icon_gpu.png" alt="gpu"> GeForce RTX 5080 16G EXPERT OC
-        </li>
-                                <li><img src="Embed/icon_ram.png" alt="ram"> 64 GB DDR5</li>
-                                <li><img src="Embed/icon_ssdm2.png" alt="ssdm2"> 4000</li>
-                            </ul>
-                        </div>
-
-                        <div class="prod-footer-info">
-                            <button class="button-border">
-                                <a href="productpage.html">MORE INFO</a>
-                            </button>
-
-                            <button class="add-to-cart" data-id="1" data-name="WORKSTATION" data-price="4465.76" data-image="Embed/PlaceholderPC.jpg">
-                                ADD TO CART
-                            </button>
-                        </div>
-                    </div>
-                </div>
+            <div class="picks-container" id="picksContainer">
             </div>
         </section>
 
