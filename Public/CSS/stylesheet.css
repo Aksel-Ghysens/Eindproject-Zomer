@@ -222,8 +222,11 @@ button a {
 .picks-card, .prod-card, .contact-container-left, .call-us, .opening-hours, .cart-card {
     box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
     border-radius: 5px;
-    flex-grow: 1;
-    width: 45%; /* kan geen 50% door de margin */
+    max-width: 100%;
+}
+
+.picks-card {
+    min-width: 48%;
 }
 
 .picks-card-top {
@@ -271,7 +274,7 @@ button a {
 }
 
 .tag {
-    width: 150px;
+    width: 200px;
     align-self: flex-end; /* override de normale flex/align-items positie */
     color: rgb(255, 255, 255);
     padding: 6px 14px;
@@ -310,7 +313,7 @@ button a {
 
 /* Populair */
 
-.popu-container a {
+.popu-container {
     display: flex;
     gap: 15px;
     flex-wrap: wrap;
@@ -323,6 +326,12 @@ button a {
     flex-direction: row;
     flex-grow: 1;
     box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
+}
+
+.popu-card a {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
 }
 
 .popu-card-left {
@@ -399,6 +408,7 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
 .prod-card {
     display: flex;
     flex-direction: column;
+    flex-grow: 1;
     min-width: 280px;
     max-width: 30%;
     padding: 0 0 10px;

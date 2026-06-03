@@ -1,0 +1,146 @@
+/* Async function products */
+
+// producten.js
+// Functies die de gegevens ophalen en in de HTML zetten.
+// Heeft app.js nodig (voor runQuery).
+
+async function toonProducten() {
+    const producten = await runQuery("SELECT productID, naam, prijs, afbeelding, categorieID FROM producten");
+
+    const prodLijst = document.getElementById("productContainer");
+    prodLijst.innerHTML = "";   // Eerst leegmaken
+
+    for (const product of producten) {
+
+        prodLijst.innerHTML +=  `<div class="prod-card">
+                    <div class="prod-card-top">
+                        <div class="product-name">
+                            <a href="productpage.html">${product.naam.toUpperCase()}</a>
+                        </div>
+                    </div>
+
+                    <div class="prod-card-middle">
+                        <div class="prod-image">
+                            <a href="productpage.html">
+                                <img src="${product.afbeelding}" alt="${product.naam}">
+                            </a>
+                        </div>
+                        <div class="price"><p>€ ${product.prijs}</p></div>
+                    </div>
+
+                    <div class="prod-card-bottom">
+                        <div class="prod-footer-info">
+                            <button class="button-border">
+                                <a href="productpage.html">MORE INFO</a>
+                            </button>
+
+                            <button class="add-to-cart">
+                                ADD TO CART
+                            </button>
+                        </div>
+                    </div>
+                </div>`
+    }
+}
+
+async function toonBestPicks() {
+    const producten = await runQuery("SELECT productID, naam, prijs, afbeelding, typeTag, cpu, gpu, ram FROM bestPicks");
+    
+    const picksLijst = document.getElementById("picksContainer")
+    picksLijst.innerHTML = "";
+
+    for (const product of producten) {
+        picksLijst.innerHTML += `<div class="picks-card">
+                    <div class="picks-card-top">
+                        <div class="prod-image">
+                            <a href="productpage.html">
+                                <img src="${product.afbeelding}" alt="${product.naam}">
+                            </a>
+                        </div>
+
+                        <div class="picks-info">
+                            <div class="price"><p>€ ${product.prijs}</p></div>
+                            <div class="tag">${product.typeTag}</div>
+                        </div>
+                    </div>
+
+                    <div class="picks-card-split">
+                        <div class="product-name">
+                            <a href="productpage.html">${product.naam.toUpperCase()}</a>
+                        </div>
+                    </div>
+
+                    <div class="picks-card-bottom">
+                        <div class="bottom-info">
+                            <ul>
+                                <li><img src="Embed/icon_cpu.png" alt="cpu">${product.cpu}</li>
+                                <li><img src="Embed/icon_gpu.png" alt="gpu">${product.gpu}</li>
+                                <li><img src="Embed/icon_ram.png" alt="ram">${product.ram}</li>
+                            </ul>
+                        </div>
+
+                        <div class="prod-footer-info">
+                            <button class="button-border">
+                                <a href="productpage.html">MORE INFO</a>
+                            </button>
+
+                            <button class="add-to-cart" data-id="1" data-name="WORKSTATION" data-price="4465.76" data-image="Embed/PlaceholderPC.jpg">
+                                ADD TO CART
+                            </button>
+                        </div>
+                    </div>
+                </div>`
+    }
+}
+
+async function toonCategorie() {
+    const producten = await runQuery("SELECT naam, afbeelding FROM categorieën");
+
+    const popuLijst = document.getElementById("popuContainer")
+    popuLijst.innerHTML = "";
+
+    for (const product of producten) {
+        popuLijst.innerHTML += `<div class="popu-card">
+                        <a href="assortiment.html">
+                            <div class="popu-card-left">
+                                <p>${product.naam}</p>
+                            </div>
+
+                            <div class="popu-card-right">
+                                <img src="${product.afbeelding}" alt="${product.naam}">
+                            </div>
+                        </a>
+                    </div>`
+        }
+}
+
+// toonProductDetail: vult de velden op product.html met EEN product.
+async function toonProductDetail() {
+    // Het id uit de URL halen, bijvoorbeeld product.html?id=3
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    // Een product ophalen op basis van het id
+    const producten = await runQuery("SELECT * FROM producten WHERE productid = " + id);
+    const product = producten[0];   // runQuery geeft een array terug
+
+    if (!product) {
+        document.getElementById("naam").textContent = "Product niet gevonden";
+        return;
+    }
+
+    document.getElementById("naam").textContent = product.naam;
+    document.getElementById("prijs").textContent = product.prijs;
+
+    // De naam van de categorie apart ophalen
+    const categorieen = await runQuery(
+        "SELECT * FROM categorie WHERE id = " + product.categorieID
+    );
+    if (categorieen[0]) {
+        document.getElementById("categorie").textContent = categorieen[0].naam;
+    }
+}
+
+document.addEventListener("DOMContentLoaded", toonProducten);
+document.addEventListener("DOMContentLoaded", toonBestPicks);
+document.addEventListener("DOMContentLoaded", toonCategorie)
