@@ -201,15 +201,16 @@ button a {
     font-size: small;
     color: rgb(59, 130, 246);
     padding: 10px;
+    text-align: left;
 }
 
 /* Picks */
 
-.picks-section, .popu-section, .about-us-section, .prod-section, .contact-section, .cart-section, .cart-container, .prod-card-section {
+.picks-section, .popu-section, .about-us-section, .prod-section, .contact-section, .cart-section, .cart-container, .prod-card-section, .prod-page-section    {
     padding-top: 30px;
 }
 
-.picks-section h2, .popu-section h2, .about-us-section h2, .contact-section h2, .cart-section, .prod-section h2, .prod-page-section h2 {
+.picks-section h2, .popu-section h2, .about-us-section h2, .contact-section h2, .cart-section, .prod-section h2 {
     padding-bottom: 10px;
 }
 
@@ -219,14 +220,16 @@ button a {
     gap: 15px;
 }
 
-.picks-card, .prod-card, .contact-container-left, .call-us, .opening-hours, .cart-card {
+.picks-card, .prod-card, .contact-container-left, .call-us, .opening-hours, .cart-card, .prod-page-container, .prod-page-left, .prod-page-right  {
     box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
     border-radius: 5px;
     max-width: 100%;
 }
 
 .picks-card {
-    min-width: 48%;
+    min-width: 300px;
+    width: 48%;
+
 }
 
 .picks-card-top {
@@ -270,7 +273,7 @@ button a {
     font-style: normal;
     color: rgb(0, 0, 0);
     font-size: x-large;
-    padding: 6px 14px;
+    padding: 10px;
 }
 
 .tag {
@@ -362,7 +365,7 @@ button a {
 }
 
 .popu-card:hover {
-    transform: scale(1.01);
+    transform: scale(1.03);
     transition: all 0.2s ease;
 }
 
@@ -409,8 +412,8 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    min-width: 280px;
     max-width: 30%;
+    min-width: 300px;
     padding: 0 0 10px;
     overflow: hidden; /* zodat de border van de prod-card-top niet over de border-radius gaat */
 }
@@ -442,7 +445,10 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
 
 .prod-card-bottom {
     display: flex;
-    justify-content: center;    
+    flex-direction: column;
+    align-items: center;   
+    margin-top: auto; /* zodat als er grotere naam is je nog steeds het onderste vanonder hebt */
+    text-align: center;
 }
 
 /* Contact Page */
@@ -458,8 +464,8 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
 .contact-container-left {
     display: flex;
     flex-direction: column;
-    min-width: 60%;
-    max-width: 100%;
+    min-width: 330px;
+    max-width: 66%;
     padding: 20px;
 }
 
@@ -572,7 +578,7 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
 .cart-card {
     display: flex;
     justify-content: space-between;
-    width: 98%;
+    width: 100%;
     overflow: hidden;
     padding-right: 20px;
     flex-wrap: wrap;
@@ -584,8 +590,8 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
 }
 
 .cart-photo {
-    min-width: 60px;
-    max-width: 60px;
+    min-width: 70px;
+    max-width: 70px;
     padding: 20px;
 }
 
@@ -648,4 +654,39 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
 
     border: 1px solid rgba(169, 169, 169, 0.674);
     border-radius: 5px;
+}
+
+/* individuele product pagina */
+
+.prod-page-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.prod-page-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    max-width: 30%;
+}
+
+.prod-page-left img {
+    max-width: 50%;
+    min-width: 50px;
+}
+
+.prod-page-middle {
+    display: flex;
+    flex-direction: column;
+    margin-right: auto;
+}
+
+.prod-page-right {
+    max-width: 50%;
+    padding: 20px;
+    min-width: 200px;
 }
