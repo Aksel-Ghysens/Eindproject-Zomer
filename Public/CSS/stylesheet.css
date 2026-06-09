@@ -220,7 +220,7 @@ button a {
     gap: 15px;
 }
 
-.picks-card, .prod-card, .contact-container-left, .call-us, .opening-hours, .cart-card, .prod-page-container, .prod-page-left, .prod-page-right  {
+.picks-card, .prod-card, .contact-container-left, .call-us, .opening-hours, .cart-card, .prod-page-container, .prod-page-left, .prod-page-right, .styled-text-container, .filter-container {
     box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;
     border-radius: 5px;
     max-width: 100%;
@@ -371,6 +371,10 @@ button a {
 
 /* About Us */
 
+.styled-text-container {
+    padding: 20px;
+}
+
 .styled-text {
     display: flex;
     flex-direction: column;
@@ -405,6 +409,7 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
 .prod-container {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 20px;
 }
 
@@ -689,4 +694,41 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
     max-width: 50%;
     padding: 20px;
     min-width: 200px;
+}
+
+/* search en filter css */
+
+.filter-container {
+  display: flex;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 4px;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  margin: 20px 0;
+}
+
+.search-input {
+  flex-grow: 1; /* zodat het de rest van de plaats in neemt */
+  padding: 10px;
+  border-radius: 4px;
+  border: solid 1px rgb(0, 0, 0);
+  outline: none;
+}
+
+.search-button, .category-filter {
+  padding: 10px 20px;
+  border-radius: 5px;
+  background-color: rgb(255, 255, 255);
+  border: solid 1px rgba(0, 0, 0);
+  cursor: pointer;
+}
+
+.search-button:hover {
+  background-color: rgb(240, 240, 240);
+}
+
+.search-input:focus {
+    border-bottom: solid 2px rgb(59, 130, 246);
 }

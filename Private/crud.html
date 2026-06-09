@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Producten beheren</title>
+    <script src="js/crud.js" defer></script>
+    <script src="../Public/js/app.js" defer></script>
+    <link rel="stylesheet" href="../Public/css/stylesheet.css">
+</head>
+<body>
+
+    <h1>Producten beheren</h1>
+
+    <p><a href="index.html">Terug naar de lijst</a></p>
+
+    <!-- Formulier: toevoegen OF bewerken -->
+    <h2>Product toevoegen / bewerken</h2>
+
+    <!-- Verborgen veld: leeg = toevoegen, gevuld = bewerken -->
+    <input type="hidden" id="productId">
+
+    <p>
+        Naam:
+        <input type="text" id="naam">
+    </p>
+    <p>
+        Prijs:
+        <input type="number" id="prijs" step="0.01">
+    </p>
+    <p>
+        Afbeelding:
+        <input type="text" id="afbeelding">
+    </p>
+    <p>
+        Beschrijving:
+        <input type="text" id="beschrijving">
+    </p>
+    <p>
+        Categorie-id:
+        <input type="number" id="categorieId">
+    </p>
+    <p>
+        <button id="opslaanKnop">Opslaan</button>
+        <button id="annuleerKnop">Annuleren</button>
+    </p>
+
+    <!-- Lijst met alle producten + bewerk/verwijder knoppen -->
+    <h2>Alle producten</h2>
+    <ul id="productenLijst"></ul>
+</body>
+</html>

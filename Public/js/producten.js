@@ -11,8 +11,7 @@ async function toonProducten() {
     prodLijst.innerHTML = "";   // Eerst leegmaken
 
     for (const product of producten) {
-
-        prodLijst.innerHTML +=  `<div class="prod-card">
+        prodLijst.innerHTML += `<div class="prod-card">
                     <div class="prod-card-top">
                         <div class="product-name">
                             <a href="productpage.html?id=${product.productID}">${product.naam.toUpperCase()}</a>
@@ -44,12 +43,12 @@ async function toonProducten() {
 }
 
 async function toonBestPicks() {
-    const producten = await runQuery("SELECT productID, naam, ROUND(prijs * 1.31, 2) AS 'prijs', afbeelding, typeTag, cpu, gpu, ram FROM bestPicks");
+    const bestPicks = await runQuery("SELECT productID, naam, ROUND(prijs * 1.31, 2) AS 'prijs', afbeelding, typeTag, cpu, gpu, ram FROM bestPicks");
     
     const picksLijst = document.getElementById("picksContainer")
     picksLijst.innerHTML = "";
 
-    for (const product of producten) {
+    for (const product of bestPicks) {
         picksLijst.innerHTML += `<div class="picks-card">
                     <div class="picks-card-top">
                         <div class="prod-image">
@@ -94,12 +93,12 @@ async function toonBestPicks() {
 }
 
 async function toonCategorie() {
-    const producten = await runQuery("SELECT categorieID, naam, afbeelding FROM categorieën");
+    const categorie = await runQuery("SELECT categorieID, naam, afbeelding FROM categorieën");
 
     const popuLijst = document.getElementById("popuContainer")
     popuLijst.innerHTML = "";
 
-    for (const product of producten) {
+    for (const product of categorie) {
         popuLijst.innerHTML += `<div class="popu-card">
                         <a href="assortiment.html?id=${product.categorieID}">
                             <div class="popu-card-left">
@@ -111,7 +110,7 @@ async function toonCategorie() {
                             </div>
                         </a>
                     </div>`
-        }
+    }
 }
 
 // toonProductDetail: vult de velden op product.html met EEN product.
@@ -129,13 +128,53 @@ async function toonProductDetail() {
     document.getElementById("productBeschrijving").textContent = product.productBeschrijving;
     document.getElementById("prodPageImg").src = product.afbeelding;
     document.getElementById("prodPageImg").alt = product.naam;
+}
 
-    // De naam van de categorie apart ophalen
-    const categorieen = await runQuery(
-        "SELECT * FROM categorie WHERE id = " + product.categorieID
-    );
-    if (categorieen[0]) {
-        document.getElementById("categorie").textContent = categorieen[0].naam;
+
+
+async function search() {
+    const searchInput = document.getElementById("searchInput");
+    const zoekTerm = searchInput.value;
+    const prodLijst = document.getElementById("productContainer")
+
+    if (zoekTerm === 0) {
+        toonProducten();
+        return;
+    }
+
+    const producten = await runQuery(`SELECT naam, productID, ROUND(prijs * 1.31, 2) AS prijs, afbeelding, productBeschrijving, categorieID FROM producten WHERE naam LIKE '%${zoekTerm.toUpperCase()}%'`)
+
+    prodLijst.innerHTML = ""
+
+    for (const product of producten) {
+        prodLijst.innerHTML += `<div class="prod-card">
+                    <div class="prod-card-top">
+                        <div class="product-name">
+                            <a href="productpage.html?id=${product.productID}">${product.naam.toUpperCase()}</a>
+                        </div>
+                    </div>
+
+                    <div class="prod-card-bottom">
+                        <div class="prod-card-middle">
+                            <div class="prod-image">
+                                <a href="productpage.html?id=${product.productID}">
+                                    <img src="${product.afbeelding}" alt="${product.naam}">
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="prod-footer-info">
+                        <div class="price"><p>€ ${product.prijs}</p></div>
+                            <button class="button-border">
+                                <a href="productpage.html?id=${product.productID}">MORE INFO</a>
+                            </button>
+
+                            <button class="add-to-cart">
+                                ADD TO CART
+                            </button>
+                        </div>
+                    </div>
+                </div>`
     }
 }
 
@@ -143,3 +182,4 @@ document.addEventListener("DOMContentLoaded", toonProducten);
 document.addEventListener("DOMContentLoaded", toonBestPicks);
 document.addEventListener("DOMContentLoaded", toonCategorie);
 document.addEventListener("DOMContentLoaded", toonProductDetail);
+document.getElementById("searchButton").addEventListener("click", search);
