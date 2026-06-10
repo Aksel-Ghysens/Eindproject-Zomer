@@ -3,7 +3,7 @@
 
 // Het adres van onze PHP API.
 // Pas dit aan als jouw map anders heet.
-const API_URL = "api.php";
+const API_URL = "../Private/api.php";
 
 // Fallback data: wordt gebruikt als de database/API niet werkt,
 // zodat de pagina toch iets toont.

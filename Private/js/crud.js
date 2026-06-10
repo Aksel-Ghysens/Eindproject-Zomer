@@ -1,6 +1,6 @@
 // --- READ: alle producten tonen in de lijst ---
 async function toonBeheerLijst() {
-    const producten = await runQuery("SELECT productID, naam, prijs, beschrijving, afbeelding, categorieID FROM producten");
+    const producten = await runQuery("SELECT productID, naam, prijs, productBeschrijving, afbeelding, categorieID FROM producten");
 
     const lijst = document.getElementById("productenLijst");
     lijst.innerHTML = "";   // Eerst leegmaken
@@ -69,15 +69,15 @@ async function productOpslaan() {
 
     if (id === "") {
         // CREATE: nieuw product toevoegen
-        sql = "INSERT INTO producten (naam, prijs, categorieID) " +
-              "VALUES ('" + naam + "', " + prijs + ", " + categorieId + ")";
+        sql = "INSERT INTO producten (naam, prijs, afbeelding, productBeschrijving, categorieID) " +
+              "VALUES ('" + naam + "', " + prijs + ", '" + afbeelding + "', '" + beschrijving + "', " + categorieId + ")";
     } else {
         // UPDATE: bestaand product wijzigen
         sql = "UPDATE producten SET " +
               "naam = '" + naam + "', " +
               "prijs = " + prijs + ", " +
               "afbeelding = '" + afbeelding + "', " +
-              "beschrijving = '" + beschrijving + "', " +
+              "productBeschrijving = '" + beschrijving + "', " +
               "categorieID = " + categorieId + " " +
               "WHERE productID = " + id;
     }
@@ -97,7 +97,7 @@ async function productVerwijderen(id) {
         return;
     }
 
-    await runQuery("DELETE FROM producten WHERE productid = " + id);
+    await runQuery("DELETE FROM producten WHERE productID = " + id);
 
     // Lijst opnieuw laden
     toonBeheerLijst();

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Producten beheren</title>
+    <script src="js/app.js" defer></script>
     <script src="js/crud.js" defer></script>
-    <script src="../Public/js/app.js" defer></script>
     <link rel="stylesheet" href="../Public/css/stylesheet.css">
 </head>
 <body>
@@ -21,27 +21,27 @@
 
     <p>
         Naam:
-        <input type="text" id="naam">
+        <input type="text" id="naam" class="search-input">
     </p>
     <p>
         Prijs:
-        <input type="number" id="prijs" step="0.01">
+        <input type="number" id="prijs" step="0.01" class="search-input">
     </p>
     <p>
         Afbeelding:
-        <input type="text" id="afbeelding">
+        <input type="text" id="afbeelding" class="search-input">
     </p>
     <p>
         Beschrijving:
-        <input type="text" id="beschrijving">
+        <input type="text" id="beschrijving" class="search-input">
     </p>
     <p>
         Categorie-id:
-        <input type="number" id="categorieId">
+        <input type="number" id="categorieId" class="search-input">
     </p>
     <p>
-        <button id="opslaanKnop">Opslaan</button>
-        <button id="annuleerKnop">Annuleren</button>
+        <button id="opslaanKnop" class="search-button">Opslaan</button>
+        <button id="annuleerKnop" class="search-button">Annuleren</button>
     </p>
 
     <!-- Lijst met alle producten + bewerk/verwijder knoppen -->
