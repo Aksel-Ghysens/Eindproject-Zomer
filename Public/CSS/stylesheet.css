@@ -409,8 +409,8 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
 .prod-container {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 20px;
+    justify-content: center;
 }
 
 .prod-card {
@@ -580,6 +580,12 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
     border-top: solid 2px rgba(169, 169, 169, 0.674);
 }
 
+.cart-items-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
 .cart-card {
     display: flex;
     justify-content: space-between;
@@ -595,16 +601,15 @@ Note: align-items haalde de prod-card-top uit zijn normale flow, dus moest flex 
 }
 
 .cart-photo {
-    min-width: 70px;
-    max-width: 70px;
+    min-width: 100px;
+    max-width: 100px;
     padding: 20px;
 }
 
 .cart-tag {
-    width: 150px;
+    width: 200px;
     color: rgb(255, 255, 255);
-    padding: 6px 7px;
-    align-self: flex-start;
+    padding: 6px 20% 6px 8px; /* zodat de text er goed op komt */
     
     font-family: "Roboto Mono", monospace;
     font-weight: 700;

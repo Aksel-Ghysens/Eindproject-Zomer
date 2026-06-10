@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="css/stylesheet.css">
     <script src="js/producten.js" defer></script>
     <script src="js/app.js" defer></script>
+    <script src="js/cart.js" defer></script>
 </head>
 <body>
     <header class="header">
@@ -36,29 +37,7 @@
             </div>
 
             <div class="cart-container">
-                <div id="cartItemsContainer"></div>
-
-                <div class="cart-card" id="cartCard">
-                    <div class="cart-left">
-                        <div class="cart-tag">
-                            <p>WORKSTATION</p>
-                        </div>
-
-                        <div class="cart-photo">
-                            <img src="Embed/PlaceholderPC.jpg" alt="Placeholder">
-                        </div>
-                    </div>
-
-                    <div class="cart-add-product">
-                        <button id="decrease">-</button>
-                        <span id="quantity">1</span>
-                        <button id="increase">+</button>
-                    </div>
-
-                    <div class="price-smaller">
-                        <p id="price">€ 4465,76</p>
-                    </div>
-                </div>
+                <div id="cartItemsContainer" class="cart-items-container"></div>
 
                 <div class="button-no-border" id="cartBuy">
                     <button>
@@ -70,36 +49,7 @@
 
         <section class="prod-section">
             <h2>RECOMMENDED PRODUCTS</h2>
-            <div class="prod-container">
-                <div class="prod-card">
-                    <div class="prod-card-top">
-                        <div class="product-name">
-                            <a href="productpage.html">WORKSTATION</a>
-                        </div>
-                    </div>
-
-                    <div class="prod-card-middle">
-                        <div class="prod-image">
-                            <a href="productpage.html">
-                                <img src="Embed/PlaceholderPC.jpg" alt="Placeholder">
-                            </a>
-                        </div>
-                        <div class="price"><p>€ 4465,76</p></div>
-                    </div>
-
-                    <div class="prod-card-bottom">
-                        <div class="prod-footer-info">
-                            <button class="button-border">
-                                <a href="productpage.html">MORE INFO</a>
-                            </button>
-
-                            <button class="add-to-cart" data-id="1" data-name="WORKSTATION" data-price="4465.76" data-image="Embed/PlaceholderPC.jpg">
-                                ADD TO CART
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div class="prod-container" id="recContainer"></div>
         </section>
     </main>
 
