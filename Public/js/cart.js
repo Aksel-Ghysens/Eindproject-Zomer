@@ -13,7 +13,7 @@ document.addEventListener('click', function(event) {
 });
 
 function saveCart(product) {
-    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let cart = JSON.parse(localStorage.getItem('cart'));
 
     const existing = cart.find(item => item.id === product.id);
 
@@ -30,7 +30,7 @@ function addToCart() {
     const cartContainer = document.getElementById('cartItemsContainer');
     const cart = JSON.parse(localStorage.getItem('cart'));
 
-    cartContainer.innerHTML = ""
+    cartContainer.innerHTML = "";
 
     cart.forEach(item => {
         cartContainer.innerHTML += `<div class="cart-card">
